@@ -1,0 +1,165 @@
+/* General Body and Container Styles (from previous response, ensure these are present) */
+body {
+    font-family: 'Inter', sans-serif; /* A modern, clean font */
+    background-color: #f0f5f5; /* Very light teal/grey background */
+}
+
+.d-flex { /* Your main container */
+    padding: 1.5rem; /* Slightly reduced padding */
+    background: #f0f5f5;
+}
+
+/* Section Header Styles (from previous response) */
+h4.d-flex.align-items-center.fw-bold.mb-4 {
+    color: #00695C; /* Darker teal for headings */
+    font-family: 'Poppins', sans-serif; /* Bolder heading font */
+    font-weight: 600 !important;
+    margin-bottom: 1.5rem !important; /* Slightly less margin */
+}
+
+h4 span {
+    background-color: #008080 !important; /* Primary teal accent */
+    border-radius: 3px !important; /* Slightly smaller radius */
+}
+
+/* Card Styles (from previous response) */
+.card {
+    border: none; /* Remove default card border */
+    border-left: 5px solid #008080; /* Strong teal accent border on the left */
+    border-radius: 8px; /* More rounded corners */
+    margin-bottom: 1rem; /* Slightly less margin between cards */
+    transition: all 0.2s ease-in-out; /* Smooth transition for hover effects */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Softer, slightly larger shadow */
+    height: auto; /* Allow height to adjust based on content */
+    min-height: 85px; /* Minimum height for consistency */
+}
+
+.card:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); /* Slightly more pronounced shadow on hover */
+    transform: translateY(-2px); /* Subtle lift effect on hover */
+}
+
+.card .row.g-0.h-100.align-items-center {
+    padding: 0.75rem 0; /* Reduced vertical padding inside row */
+}
+
+.card h5.fw-semibold {
+    color: #34495E; /* Dark grey for primary info */
+    font-size: 1.05rem; /* Slightly larger main text */
+    margin-bottom: 0.25rem; /* Reduced margin */
+}
+
+.card small.text-muted {
+    color: #78909C !important; /* Softer grey for secondary info */
+    font-size: 0.85rem; /* Slightly smaller text */
+}
+
+/* Button Styles (Existing ones, ensure these are present) */
+.btn {
+    font-weight: 500;
+    border-radius: 20px; /* Pill-shaped buttons */
+    padding: 0.4rem 1rem; /* Adjust padding */
+    font-size: 0.85rem;
+    min-width: 120px; /* Ensure consistent width */
+    text-align: center;
+}
+
+.btn-success {
+    background-color: #28A745; /* Standard green for completed */
+    border-color: #28A745;
+    color: #fff;
+}
+
+.btn-danger {
+    background-color: #DC3545; /* Standard red for pending */
+    border-color: #DC3545;
+    color: #fff;
+}
+
+.btn-warning {
+    background-color: #FFC107; /* Orange for notify */
+    border-color: #FFC107;
+    color: #343A40; /* Dark text on warning button */
+}
+
+/* Specific Adjustments for Booked Section (from previous response) */
+.card .col-2.text-end.pe-4 {
+    padding-right: 1.5rem !important; /* Consistent padding */
+}
+
+/* Specific Adjustments for Paid Section (from previous response) */
+.paid-card-amount {
+    font-size: 1.1rem; /* Slightly larger amount text */
+    font-weight: 600;
+    color: #008080; /* Teal color for amounts */
+}
+
+/* Specific Adjustments for Reviews Section (from previous response) */
+.review-card .col-2.text-end.pe-4 {
+    font-size: 0.9rem; /* Smaller rating text */
+    color: #546E7A;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px; /* Space between rating number and stars */
+}
+.review-card .col-3.text-muted {
+    font-size: 0.9rem;
+    color: #546E7A;
+}
+
+/* Star Rating (from previous response) */
+.review-card .col-2 span[style*="color:goldenrod"] {
+    display: flex; /* To align stars horizontally if they are separate spans */
+    gap: 2px; /* Space between stars */
+}
+
+/* --- NEW BUTTON STYLES --- */
+.button-filter-group {
+    display: flex;
+    width: 100%;
+    margin-bottom: 2rem; /* Add some space below the buttons */
+    border-radius: 8px; /* Slightly rounded container for buttons */
+    overflow: hidden; /* Ensures child buttons respect border-radius */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Shadow for the button group */
+}
+
+.btn-filter {
+    flex: 1; /* Each button takes equal space */
+    padding: 0.8rem 1rem; /* More padding for prominent buttons */
+    font-size: 1rem; /* Larger font size */
+    font-weight: 600;
+    border: none; /* Remove individual button borders */
+    border-radius: 0; /* Remove individual button border-radius */
+    background-color: #E0F2F1; /* Light teal background for inactive state */
+    color: #00695C; /* Dark teal text for inactive state */
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-filter:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.btn-filter:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.btn-filter:hover {
+    background-color: #B2DFDB; /* Slightly darker teal on hover */
+    color: #004D40;
+    transform: translateY(-1px); /* Subtle lift */
+    box-shadow: none; /* Remove individual button hover shadow */
+}
+
+.btn-filter.active {
+    background-color: #008080; /* Primary teal for active button */
+    color: #fff; /* White text for active button */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Stronger shadow for active button */
+    transform: none; /* No lift for active button */
+}
+
+.btn-filter.active:hover {
+    background-color: #006969; /* Slightly darker teal on hover for active button */
+}

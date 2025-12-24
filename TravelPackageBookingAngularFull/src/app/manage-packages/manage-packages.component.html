@@ -1,0 +1,111 @@
+<div class="d-flex" style="min-height: 100vh; padding: 2rem; background: #f0f5f5;">
+  <main class="flex-grow-1 me-4">
+      <div class="button-filter-group mb-4">
+          <button class="btn btn-filter" [class.active]="activeTab === 'booked'" (click)="activeTab = 'booked'">
+              Booked
+          </button>
+          <button class="btn btn-filter" [class.active]="activeTab === 'paid'" (click)="activeTab = 'paid'">
+              Paid
+          </button>
+          <button class="btn btn-filter" [class.active]="activeTab === 'reviews'" (click)="activeTab = 'reviews'">
+              Reviews
+          </button>
+      </div>
+
+      <section class="mb-5" *ngIf="activeTab === 'booked'">
+          <h4 class="d-flex align-items-center fw-bold mb-4">
+              <span style="width: 6px; height: 30px; background-color: #0d9488; display: inline-block; margin-right: 12px; border-radius: 4px;"></span>
+              Booked
+          </h4>
+
+          @for(booking of bookings; track booking.bookingId){
+          <div class="card booking-card mb-3 shadow-sm rounded-3">
+              <div class="row g-0 h-100 align-items-center">
+                  <div class="col-6 px-4">
+                      <h5 class="mb-1 fw-semibold">Booking ID : {{booking.bookingId}}</h5>
+                      <small class="text-muted">From {{booking.startDate}} To {{booking.endDate}}</small>
+                  </div>
+                  <div class="col-2 text-muted">Package ID : {{booking.packageId}}</div>
+                  <div class="col-2 text-end pe-4">
+                      @if(booking.status=='Completed') {
+                      <button class="btn btn-success">
+                          Booking Status: {{booking.status}}
+                      </button>
+                      } @if(booking.status=='Cancelled') {
+                      <button class="btn btn-danger">
+                          Booking Status: {{booking.status}}
+                      </button>
+                      }
+                      @if(booking.status=='Pending') {
+                        <button class="btn btn-warning">
+                            Booking Status: {{booking.status}}
+                        </button>
+                        }
+                  </div>
+                  @if(booking.status=='Pending') {
+                  <div class="col-2 d-flex justify-content-end align-items-center pe-4" style="background-color: white;">
+                      <button class="btn btn-primary" (click)="notifyMail()">Notify</button>
+                  </div>
+                  }
+                  
+          
+              </div>
+          </div>
+          }
+      </section>
+
+      <section class="mb-5" *ngIf="activeTab === 'paid'">
+          <h4 class="d-flex align-items-center fw-bold mb-4">
+              <span style="width: 6px; height: 30px; background-color: #0d9488; display: inline-block; margin-right: 12px; border-radius: 4px;"></span>
+              Paid
+          </h4>
+
+          @for(payment of payments; track payment.paymentId){
+          <div class="card payment-card mb-3 shadow-sm rounded-3">
+              <div class="row g-0 h-100 align-items-center">
+                  <div class="col-7 px-4">
+                      <h5 class="mb-1 fw-semibold">Booking ID: {{payment.bookingId}}</h5>
+                      <small class="text-muted">Payment ID: {{payment.paymentId}}</small> &nbsp;
+                      <small class="text-muted">User ID: {{payment.userId}}</small>
+                  </div>
+                  <div class="col-3 text-muted">
+                      <h5 class="mb-1 fw-semibold paid-card-amount">{{payment.amount | currency:'INR'}}</h5>
+                      <small class="text-muted">{{payment.paymentMethod}}</small>
+                  </div>
+                  <div class="col-2 text-end pe-4">
+                        @if(payment.status=="paid"){
+                      <button class="btn btn-success">{{payment.status}}</button>}
+                      @if(payment.status=="Cancelled"){
+                        <button class="btn btn-danger">{{payment.status}}</button>}
+                        
+                  </div>
+              </div>
+          </div>
+          }
+      </section>
+
+      <section class="mb-3" *ngIf="activeTab === 'reviews'">
+          <h4 class="d-flex align-items-center fw-bold mb-4">
+              <span style="width: 6px; height: 30px; background-color: #0d9488; display: inline-block; margin-right: 12px; border-radius: 4px;"></span>
+              Reviews
+          </h4>
+
+          @for(review of reviews; track review.reviewId){
+            <div class="card review-card mt-3 mb-3 shadow-sm rounded-3">
+                <div class="row g-0 h-100 align-items-center">
+                    <div class="col-7 px-4">
+                        <h5 class="mb-1 fw-semibold">Package ID : {{review.packageId}}</h5>
+                        <small class="text-muted">Review on: {{review.timestamp| date:'mediumDate'}}</small>
+                    </div>
+                    <div class="col-3 text-muted">{{review.comment}}</div>
+        
+                    <div class="col-2 text-end pe-4">
+                      <span style="color:goldenrod"[innerHTML]="getStars(review.rating)"></span><br/>
+                        <!-- <span [innerHTML]="getStars(review.rating)">></span> -->
+                    </div>
+                </div>
+            </div>
+        }
+      </section>
+  </main>
+</div>

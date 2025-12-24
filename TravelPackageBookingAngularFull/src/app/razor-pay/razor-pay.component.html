@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment Page</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      background-color: #f5f9f9;
+    }
+
+    .text-teal {
+      color: teal;
+    }
+
+    .btn-teal {
+      background-color: teal;
+      color: white;
+    }
+
+    .btn-teal:hover {
+      background-color: #007777;
+      color: white;
+    }
+
+    .card {
+      border-radius: 20px;
+    }
+
+    .list-group-item {
+      border: none;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .list-group-item strong {
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow-lg rounded-4 p-4 border-0">
+          <!-- Title -->
+          <div class="text-center mb-4">
+            <h3 class="fw-bold text-teal">Confirm Your Payment</h3>
+            <p class="text-muted">Please review your package details before proceeding.</p>
+          </div>
+
+          <!-- Package Summary -->
+          <div class="mb-4">
+            <h5 class="text-secondary mb-3">Package Details</h5>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between">
+                <strong>Package Name:</strong> <span>{{payPackage.travelPackageName}}</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <strong>Place:</strong> <span>{{payPackage.place}}</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <strong>Category:</strong> <span>{{payPackage.category}}</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <strong>Price:</strong> <span class="text-success fw-bold">{{amount | currency:"INR"}}</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Pay Now Button -->
+          <div class="text-end">
+            <button class="btn btn-teal px-4 py-2 rounded-pill fw-semibold" (click)="openRazorpayUI()">
+              <i class="bi bi-credit-card-fill me-2" ></i>Pay Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

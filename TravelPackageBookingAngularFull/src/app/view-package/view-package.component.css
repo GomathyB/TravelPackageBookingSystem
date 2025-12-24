@@ -1,0 +1,52 @@
+.background-container {
+    background: url('https://i.pinimg.com/736x/47/f6/cb/47f6cb8ec28252fbe0d41d1dcddbc1d7.jpg') center/cover;
+    height: 370px;
+    position: relative;
+}
+
+.overlay {
+    background-color: rgba(41, 38, 35, 0.769);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+ 
+}
+
+.fw-light {
+    position: relative;
+    margin-left: 5%;
+    color:white;
+    font-size: 35px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-top: 12%;
+}
+.blur-background {
+    filter: blur(8px); /* Apply blur effect */
+    pointer-events: none; /* Prevent interaction with background */
+}
+
+  .star-rating {
+    direction: rtl;
+    font-size: 2rem;
+    unicode-bidi: bidi-override;
+    display: inline-flex;
+  }
+
+  .star-rating input {
+    display: none;
+  }
+
+  .star-rating label {
+    color: #ddd;
+    cursor: pointer;
+  }
+
+  .star-rating input:checked ~ label,
+  .star-rating label:hover,
+  .star-rating label:hover ~ label {
+    color: #ffc107; /* gold */
+  }
+
+

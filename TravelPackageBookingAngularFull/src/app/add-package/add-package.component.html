@@ -1,0 +1,508 @@
+<body>
+    <!-- <img src="./assets/images/pic.jpg"  class="img-fluid rounded mb-5"  alt="Be autiful Destination"> -->
+    <!-- <div class="col-md-4">
+      <select class="form-select" >
+        <option value="title">Title</option>
+        <option value="author">Author</option>
+        <option value="genre">Genre</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <input type="text" class="form-control" placeholder="Enter value to search" >
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100" >Search</button>
+    </div> -->
+    
+    <div class="container-fluid">
+        <div class="row align-items-center justify-content-center gap-4">
+
+            @for(travel of packages; track travel.packageId) 
+            { 
+              
+                <div class="card shadow-lg col-md-3 mt-3 mb-3 text-center"> 
+                    <img [src]="travel.image" class="img-fluid rounded mt-3 mb-5 "  alt="Beautiful Destination">
+                    <h3 class="text-teal">{{travel.travelPackageName}}</h3>
+                    <p>Category: {{travel.category}}</p>
+                    <p>Price: {{travel.price | currency:"INR"}}</p>
+                    <p>Place: {{travel.place}}</p>
+                    <p>Availability: {{travel.availability}}</p>
+                    <div class="d-flex justify-content-center mb-4 gap-3">
+                    <!-- <div><button class="btn background-teal text-light btn-hover-fill" routerLink="/viewpackage"> View more details >></button> </div>   -->
+                     @if(travel.userId==userId)
+                     {
+                        <button type="button"  class="btn background-teal text-light btn-hover-fill" data-bs-toggle="modal" (click)="edit(travel)" data-bs-target="#updatePackageModal"><i class="fa-solid fa-pen-to-square"></i> &nbsp; EDIT</button>
+                        <button class="btn background-teal text-light btn-hover-fill "
+                            (click)="deletePackage(travel.packageId)"><i
+                                class="fa-solid fa-trash "></i>&nbsp;DELETE
+                        </button>
+                      }
+                      @if(travel.userId!=userId)
+                     {
+                        <button type="button" [ngClass]="{'disabled': true}" class="btn background-teal text-light btn-hover-fill" data-bs-toggle="modal" (click)="edit(travel)" data-bs-target="#updatePackageModal"><i class="fa-solid fa-pen-to-square"></i> &nbsp; EDIT</button>
+                        <button class="btn background-teal text-light btn-hover-fill " [ngClass]="{'disabled': true}" 
+                            (click)="deletePackage(travel.packageId)"><i
+                                class="fa-solid fa-trash "></i>&nbsp;DELETE
+                        </button>
+                      }
+                    </div>
+                </div>
+            }
+            </div> 
+        </div>
+    
+
+    <div class="row align-items-center justify-content-center gap-4">
+
+        <div class="card shadow-lg col-md-3 mt-3 mb-3 text-center d-flex align-items-center justify-content-center"
+            style="height: 300px;">
+            <button data-bs-toggle="modal" data-bs-target="#addPackageModal"
+                class="btn background-light  d-flex flex-column align-items-center justify-content-center w-100 h-100" >
+                <i class="fa-solid fa-plus fa-3x mb-2"></i>
+                <span class="fw-bold">ADD PACKAGE</span>
+            </button>
+            
+        </div>
+        
+    </div>
+    <!-- Modal for adding new packages  -->
+    <div class="modal fade" id="addPackageModal" tabindex="-1" aria-labelledby="addPackageModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <form #addPackage="ngForm" (ngSubmit)="add(addPackage)">
+            <div class="modal-header">
+              <h5 class="modal-title" id="addPackageModalLabel">Add New Package</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+    
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="travelPackageName" class="form-label">Package Name</label>
+                <input
+                  type="text"
+                  ngModel
+                  name="travelPackageName"
+                  class="form-control"
+                  id="travelPackageName"
+                  placeholder="e.g. Trip to Delhi"
+                  required
+                  minlength="3" maxlength="100" #travelPackageName="ngModel"
+                  [class.is-invalid]="travelPackageName.invalid && (travelPackageName.touched || travelPackageName.dirty)"
+                  [class.is-valid]="travelPackageName.valid && (travelPackageName.touched || travelPackageName.dirty)"
+                >
+                <div *ngIf="travelPackageName.invalid && (travelPackageName.touched || travelPackageName.dirty)" class="invalid-feedback">
+                  <div *ngIf="travelPackageName.errors?.['required']">
+                    Package Name is required.
+                  </div>
+                  <div *ngIf="travelPackageName.errors?.['minlength']">
+                    Package Name must be at least {{travelPackageName.errors?.['minlength']?.requiredLength}} characters.
+                  </div>
+                  <div *ngIf="travelPackageName.errors?.['maxlength']">
+                    Package Name cannot exceed {{travelPackageName.errors?.['maxlength']?.requiredLength}} characters.
+                  </div>
+                </div>
+              </div>
+    
+              <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+                <input
+                  type="text"
+                  ngModel
+                  name="category"
+                  class="form-control"
+                  id="category"
+                  placeholder="e.g. Vacation trip, Adventure"
+                  required
+                  #categoryInput="ngModel"
+                  [class.is-invalid]="categoryInput.invalid && (categoryInput.touched || categoryInput.dirty)"
+                  [class.is-valid]="categoryInput.valid && (categoryInput.touched || categoryInput.dirty)"
+                >
+                <div *ngIf="categoryInput.invalid && (categoryInput.touched || categoryInput.dirty)" class="invalid-feedback">
+                  <div *ngIf="categoryInput.errors?.['required']">
+                    Category is required.
+                  </div>
+                </div>
+              </div>
+    
+              <div class="mb-3">
+                <label for="place" class="form-label">Place</label>
+                <input
+                  type="text"
+                  name="place"
+                  ngModel
+                  class="form-control"
+                  id="place"
+                  required
+                  #placeInput="ngModel"
+                  placeholder="e.g. Delhi, Goa, Himalayas"
+                  [class.is-invalid]="placeInput.invalid && (placeInput.touched || placeInput.dirty)"
+                  [class.is-valid]="placeInput.valid && (placeInput.touched || placeInput.dirty)"
+                >
+                <div *ngIf="placeInput.invalid && (placeInput.touched || placeInput.dirty)" class="invalid-feedback">
+                  <div *ngIf="placeInput.errors?.['required']">
+                    Place is required.
+                  </div>
+                </div>
+              </div>
+    
+              <div class="mb-3">
+                <label for="inclusions" class="form-label">Inclusions</label>
+                <textarea
+                  class="form-control"
+                  ngModel
+                  name="inclusions"
+                  id="inclusions"
+                  rows="2"
+                  required
+                  minlength="10" #inclusionsInput="ngModel"
+                  placeholder="e.g. Food,Flight charges,Travel,Site Seeing"
+                  [class.is-invalid]="inclusionsInput.invalid && (inclusionsInput.touched || inclusionsInput.dirty)"
+                  [class.is-valid]="inclusionsInput.valid && (inclusionsInput.touched || inclusionsInput.dirty)"
+                ></textarea>
+                <div *ngIf="inclusionsInput.invalid && (inclusionsInput.touched || inclusionsInput.dirty)" class="invalid-feedback">
+                  <div *ngIf="inclusionsInput.errors?.['required']">
+                    Inclusions are required.
+                  </div>
+                  <div *ngIf="inclusionsInput.errors?.['minlength']">
+                    Please provide a more detailed description of inclusions (min {{inclusionsInput.errors?.['minlength']?.requiredLength}} chars).
+                  </div>
+                </div>
+              </div>
+    
+              <div class="mb-3">
+                <label for="noOfDays" class="form-label">Number of Days</label>
+                <input
+                  type="number"
+                  ngModel
+                  name="noOfDays"
+                  class="form-control"
+                  id="noOfDays"
+                  required
+                  min="1" max="30" #noOfDaysInput="ngModel"
+                  placeholder="e.g. 5"
+                  [class.is-invalid]="noOfDaysInput.invalid && (noOfDaysInput.touched || noOfDaysInput.dirty)"
+                  [class.is-valid]="noOfDaysInput.valid && (noOfDaysInput.touched || noOfDaysInput.dirty)"
+                >
+                <div *ngIf="noOfDaysInput.invalid && (noOfDaysInput.touched || noOfDaysInput.dirty)" class="invalid-feedback">
+                  <div *ngIf="noOfDaysInput.errors?.['required']">
+                    Number of Days is required.
+                  </div>
+                  <div *ngIf="noOfDaysInput.errors?.['min']">
+                    Number of Days must be at least {{noOfDaysInput.errors?.['min']?.min}}.
+                  </div>
+                  <div *ngIf="noOfDaysInput.errors?.['max']">
+                    Number of Days cannot exceed {{noOfDaysInput.errors?.['max']?.max}}.
+                  </div>
+                  <div *ngIf="noOfDaysInput.errors?.['pattern'] || noOfDaysInput.errors?.['type']">
+                    Please enter a valid number.
+                  </div>
+                </div>
+              </div>
+    
+              <div class="mb-3">
+                <label for="availability" class="form-label">Availability (No. of Slots)</label>
+                <input
+                  type="number"
+                  ngModel
+                  name="availability"
+                  class="form-control"
+                  id="availability"
+                  required
+                  min="1" #availabilityInput="ngModel"
+                  placeholder="e.g. 52"
+                  [class.is-invalid]="availabilityInput.invalid && (availabilityInput.touched || availabilityInput.dirty)"
+                  [class.is-valid]="availabilityInput.valid && (availabilityInput.touched || availabilityInput.dirty)"
+                >
+                <div *ngIf="availabilityInput.invalid && (availabilityInput.touched || availabilityInput.dirty)" class="invalid-feedback">
+                  <div *ngIf="availabilityInput.errors?.['required']">
+                    Availability is required.
+                  </div>
+                  <div *ngIf="availabilityInput.errors?.['min']">
+                    Availability must be at least {{availabilityInput.errors?.['min']?.min}}.
+                  </div>
+                  <div *ngIf="availabilityInput.errors?.['pattern'] || availabilityInput.errors?.['type']">
+                    Please enter a valid number.
+                  </div>
+                </div>
+              </div>
+    
+              <div class="mb-3">
+                <label for="imageUrl" class="form-label">Image URL</label>
+                <input
+                  type="url"
+                  ngModel
+                  name="image"
+                  class="form-control"
+                  id="imageUrl"
+                  required
+                  pattern="https?://.+" #imageUrlInput="ngModel"
+                  placeholder="e.g. https://example.com/image.jpg"
+                  [class.is-invalid]="imageUrlInput.invalid && (imageUrlInput.touched || imageUrlInput.dirty)"
+                  [class.is-valid]="imageUrlInput.valid && (imageUrlInput.touched || imageUrlInput.dirty)"
+                >
+                <div *ngIf="imageUrlInput.invalid && (imageUrlInput.touched || imageUrlInput.dirty)" class="invalid-feedback">
+                  <div *ngIf="imageUrlInput.errors?.['required']">
+                    Image URL is required.
+                  </div>
+                  <div *ngIf="imageUrlInput.errors?.['pattern']">
+                    Please enter a valid URL (e.g., https://example.com/image.jpg).
+                  </div>
+                </div>
+              </div>
+    
+              <div class="mb-3">
+                <label for="price" class="form-label">Price (INR)</label>
+                <input
+                  type="number"
+                  name="price"
+                  ngModel
+                  class="form-control"
+                  id="price"
+                  required
+                  min="1" #priceInput="ngModel"
+                  placeholder="e.g. 8000"
+                  [class.is-invalid]="priceInput.invalid && (priceInput.touched || priceInput.dirty)"
+                  [class.is-valid]="priceInput.valid && (priceInput.touched || priceInput.dirty)"
+                >
+                <div *ngIf="priceInput.invalid && (priceInput.touched || priceInput.dirty)" class="invalid-feedback">
+                  <div *ngIf="priceInput.errors?.['required']">
+                    Price is required.
+                  </div>
+                  <div *ngIf="priceInput.errors?.['min']">
+                    Price must be at least {{priceInput.errors?.['min']?.min}}.
+                  </div>
+                  <div *ngIf="priceInput.errors?.['pattern'] || priceInput.errors?.['type']">
+                    Please enter a valid number.
+                  </div>
+                </div>
+              </div>
+            </div>
+    
+            <div class="modal-footer">
+              <button type="submit" class="btn background-teal text-light btn-hover-fill" [disabled]="addPackage.invalid">
+                Add Package
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  <!-- Bootstrap JS CDN (with Popper) -->
+       
+<!-- Modal for updating  existing  packages  -->
+<div class="modal fade" id="updatePackageModal" tabindex="-1" aria-labelledby="updatePackageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <form #updatePackage="ngForm" (ngSubmit)="update(updatePackage)">
+        <div class="modal-header">
+          <h5 class="modal-title" id="updatePackageModalLabel">Update existing Package</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="updateTravelPackageName" class="form-label">Package Name</label>
+            <input
+              type="text"
+              [(ngModel)]="selectedPackage.travelPackageName"
+              name="travelPackageName"
+              class="form-control"
+              id="updateTravelPackageName" placeholder="e.g. Trip to Delhi"
+              required
+              minlength="3"
+              maxlength="100"
+              #updateTravelPackageName="ngModel" [class.is-invalid]="updateTravelPackageName.invalid && (updateTravelPackageName.touched || updateTravelPackageName.dirty)"
+              [class.is-valid]="updateTravelPackageName.valid && (updateTravelPackageName.touched || updateTravelPackageName.dirty)"
+            >
+            <div *ngIf="updateTravelPackageName.invalid && (updateTravelPackageName.touched || updateTravelPackageName.dirty)" class="invalid-feedback">
+              <div *ngIf="updateTravelPackageName.errors?.['required']">
+                Package Name is required.
+              </div>
+              <div *ngIf="updateTravelPackageName.errors?.['minlength']">
+                Package Name must be at least {{updateTravelPackageName.errors?.['minlength']?.requiredLength}} characters.
+              </div>
+              <div *ngIf="updateTravelPackageName.errors?.['maxlength']">
+                Package Name cannot exceed {{updateTravelPackageName.errors?.['maxlength']?.requiredLength}} characters.
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="updateCategory" class="form-label">Category</label>
+            <input
+              type="text"
+              [(ngModel)]="selectedPackage.category"
+              name="category"
+              class="form-control"
+              id="updateCategory" placeholder="e.g. Vacation trip, Adventure"
+              required
+              #updateCategoryInput="ngModel" [class.is-invalid]="updateCategoryInput.invalid && (updateCategoryInput.touched || updateCategoryInput.dirty)"
+              [class.is-valid]="updateCategoryInput.valid && (updateCategoryInput.touched || updateCategoryInput.dirty)"
+            >
+            <div *ngIf="updateCategoryInput.invalid && (updateCategoryInput.touched || updateCategoryInput.dirty)" class="invalid-feedback">
+              <div *ngIf="updateCategoryInput.errors?.['required']">
+                Category is required.
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="updatePlace" class="form-label">Place</label>
+            <input
+              type="text"
+              name="place"
+              [(ngModel)]="selectedPackage.place"
+              class="form-control"
+              id="updatePlace" required
+              #updatePlaceInput="ngModel" placeholder="e.g. Delhi, Goa, Himalayas"
+              [class.is-invalid]="updatePlaceInput.invalid && (updatePlaceInput.touched || updatePlaceInput.dirty)"
+              [class.is-valid]="updatePlaceInput.valid && (updatePlaceInput.touched || updatePlaceInput.dirty)"
+            >
+            <div *ngIf="updatePlaceInput.invalid && (updatePlaceInput.touched || updatePlaceInput.dirty)" class="invalid-feedback">
+              <div *ngIf="updatePlaceInput.errors?.['required']">
+                Place is required.
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="updateInclusions" class="form-label">Inclusions</label>
+            <textarea
+              class="form-control"
+              [(ngModel)]="selectedPackage.inclusions"
+              name="inclusions"
+              id="updateInclusions" rows="2"
+              required
+              minlength="10" #updateInclusionsInput="ngModel" placeholder="e.g. Food,Flight charges,Travel,Site Seeing"
+              [class.is-invalid]="updateInclusionsInput.invalid && (updateInclusionsInput.touched || updateInclusionsInput.dirty)"
+              [class.is-valid]="updateInclusionsInput.valid && (updateInclusionsInput.touched || updateInclusionsInput.dirty)"
+            ></textarea>
+            <div *ngIf="updateInclusionsInput.invalid && (updateInclusionsInput.touched || updateInclusionsInput.dirty)" class="invalid-feedback">
+              <div *ngIf="updateInclusionsInput.errors?.['required']">
+                Inclusions are required.
+              </div>
+              <div *ngIf="updateInclusionsInput.errors?.['minlength']">
+                Please provide a more detailed description of inclusions (min {{updateInclusionsInput.errors?.['minlength']?.requiredLength}} chars).
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="updateNoOfDays" class="form-label">Number of Days</label>
+            <input
+              type="number"
+              [(ngModel)]="selectedPackage.noOfDays"
+              name="noOfDays"
+              class="form-control"
+              id="updateNoOfDays" required
+              min="1"
+              max="30"
+              #updateNoOfDaysInput="ngModel" placeholder="e.g. 5"
+              [class.is-invalid]="updateNoOfDaysInput.invalid && (updateNoOfDaysInput.touched || updateNoOfDaysInput.dirty)"
+              [class.is-valid]="updateNoOfDaysInput.valid && (updateNoOfDaysInput.touched || updateNoOfDaysInput.dirty)"
+            >
+            <div *ngIf="updateNoOfDaysInput.invalid && (updateNoOfDaysInput.touched || updateNoOfDaysInput.dirty)" class="invalid-feedback">
+              <div *ngIf="updateNoOfDaysInput.errors?.['required']">
+                Number of Days is required.
+              </div>
+              <div *ngIf="updateNoOfDaysInput.errors?.['min']">
+                Number of Days must be at least {{updateNoOfDaysInput.errors?.['min']?.min}}.
+              </div>
+              <div *ngIf="updateNoOfDaysInput.errors?.['max']">
+                Number of Days cannot exceed {{updateNoOfDaysInput.errors?.['max']?.max}}.
+              </div>
+              <div *ngIf="updateNoOfDaysInput.errors?.['pattern'] || updateNoOfDaysInput.errors?.['type']">
+                Please enter a valid number.
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="updateAvailability" class="form-label">Availability (No. of Slots)</label>
+            <input
+              type="number"
+              [(ngModel)]="selectedPackage.availability"
+              name="availability"
+              class="form-control"
+              id="updateAvailability" required
+              min="1"
+              #updateAvailabilityInput="ngModel" placeholder="e.g. 52"
+              [class.is-invalid]="updateAvailabilityInput.invalid && (updateAvailabilityInput.touched || updateAvailabilityInput.dirty)"
+              [class.is-valid]="updateAvailabilityInput.valid && (updateAvailabilityInput.touched || updateAvailabilityInput.dirty)"
+            >
+            <div *ngIf="updateAvailabilityInput.invalid && (updateAvailabilityInput.touched || updateAvailabilityInput.dirty)" class="invalid-feedback">
+              <div *ngIf="updateAvailabilityInput.errors?.['required']">
+                Availability is required.
+              </div>
+              <div *ngIf="updateAvailabilityInput.errors?.['min']">
+                Availability must be at least {{updateAvailabilityInput.errors?.['min']?.min}}.
+              </div>
+              <div *ngIf="updateAvailabilityInput.errors?.['pattern'] || updateAvailabilityInput.errors?.['type']">
+                Please enter a valid number.
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="imageUrl" class="form-label">Image URL</label>
+            <input
+              type="url"
+              [(ngModel)]="selectedPackage.image"
+              name="image"
+              class="form-control"
+              id="imageUrl"
+              required
+              pattern="https?://.+" #imageUrlInput="ngModel"
+              placeholder="e.g. https://example.com/image.jpg"
+              [class.is-invalid]="imageUrlInput.invalid && (imageUrlInput.touched || imageUrlInput.dirty)"
+              [class.is-valid]="imageUrlInput.valid && (imageUrlInput.touched || imageUrlInput.dirty)"
+            >
+            <div *ngIf="imageUrlInput.invalid && (imageUrlInput.touched || imageUrlInput.dirty)" class="invalid-feedback">
+              <div *ngIf="imageUrlInput.errors?.['required']">
+                Image URL is required.
+              </div>
+              <div *ngIf="imageUrlInput.errors?.['pattern']">
+                Please enter a valid URL (e.g., https://example.com/image.jpg).
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="updatePrice" class="form-label">Price (INR)</label>
+            <input
+              type="number"
+              name="price"
+              [(ngModel)]="selectedPackage.price"
+              class="form-control"
+              id="updatePrice" required
+              min="1"
+              #updatePriceInput="ngModel" placeholder="e.g. 8000"
+              [class.is-invalid]="updatePriceInput.invalid && (updatePriceInput.touched || updatePriceInput.dirty)"
+              [class.is-valid]="updatePriceInput.valid && (updatePriceInput.touched || updatePriceInput.dirty)"
+            >
+            <div *ngIf="updatePriceInput.invalid && (updatePriceInput.touched || updatePriceInput.dirty)" class="invalid-feedback">
+              <div *ngIf="updatePriceInput.errors?.['required']">
+                Price is required.
+              </div>
+              <div *ngIf="updatePriceInput.errors?.['min']">
+                Price must be at least {{updatePriceInput.errors?.['min']?.min}}.
+              </div>
+              <div *ngIf="updatePriceInput.errors?.['pattern'] || updatePriceInput.errors?.['type']">
+                Please enter a valid number.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="btn background-teal text-light btn-hover-fill" [disabled]="updatePackage.invalid">
+            Update Package
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+  
+</body>
+

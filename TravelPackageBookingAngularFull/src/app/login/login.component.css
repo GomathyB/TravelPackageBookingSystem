@@ -1,0 +1,104 @@
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+        display: flex;      
+        justify-content: center;
+        align-items: center;
+        background-color: #f8f9fa; 
+    }
+    .app-container {
+        width: 90%;
+        max-width: 1000px; 
+        height: 70vh; 
+        min-height: 450px; 
+        border-radius: 15px;
+        overflow: hidden; 
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); 
+    }
+    .gradient-section {
+        background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(0,128,128,1) 35%, rgba(0,128,200,1) 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        flex-direction: column;
+    }
+
+    .login-section {
+        background-color: white;
+        display: flex;
+        justify-content: center; 
+        align-items: center;
+        padding: 20px;
+    }
+
+    .login-form-card {
+        width: 100%;
+        max-width: 350px; 
+        padding: 25px;
+        border-radius: 10px;
+    }
+    
+    .input-group { 
+        max-width: 275px; 
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .form-control-custom {
+        border: none;
+        border-bottom: 1px solid rgba(0,0,0,0.42); 
+        border-radius: 0; 
+        box-shadow: none !important; 
+        padding-left: 0.75rem; /* Added padding for text inside input */
+        font-size: 1rem;
+        height: calc(1.5em + 1rem + 2px);
+    }
+    .form-control-custom:focus {
+        border-color: teal;
+    }
+    .btn-gradient-custom {
+        background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(0,128,128,1) 35%, rgba(0,128,200,1) 100%);
+        border: none;
+        border-radius: 50px; 
+        color: white;
+        padding: 10px 20px;
+        width: 100%;
+        max-width: 300px; /* Made button max-width consistent with inputs */
+        margin-left: auto; /* Centered button */
+        margin-right: auto; /* Centered button */
+        display: block; /* Ensures centering works */
+        transition: none; 
+    }
+    .btn-gradient-custom:hover,
+    .btn-gradient-custom:focus,
+    .btn-gradient-custom:active:not(.disabled),
+    .btn-gradient-custom:not(:disabled):not(.disabled):active {
+        background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(0,128,128,1) 35%, rgba(0,128,200,1) 100%) !important;
+        border: none !important;
+        box-shadow: none !important;
+        transform: none !important; 
+        color: white !important;
+    }
+    @media (max-width: 767.98px) { 
+        .app-container {
+            height: auto; 
+            flex-direction: column; 
+        }
+        .gradient-section {
+            height: 150px; 
+            order: 0;
+        }
+        .login-section {
+            order: 1; 
+            padding: 30px 15px;
+        }
+    }

@@ -1,0 +1,46 @@
+<body>
+    <div class="app-container d-flex flex-column flex-md-row">
+        <div class="gradient-section col-12 col-md-4">
+            <div>
+                <h3 class="fw-bold mb-3">Welcome Back!</h3>
+                <h6 class="font-awesome">Login now to discover incredible travel packages </h6>
+            </div>
+        </div>
+
+        <div class="login-section col-12 col-md-8"> <div class="login-form-card">
+                <h4 class="text-center fw-bold mb-4" >Login</h4>
+                <form #loginForm="ngForm" (ngSubmit)="validate(loginForm)"> <div class="mb-4">
+                        <label for="username"  class="form-label visually-hidden">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-0 border-bottom">
+                                <i class="fa-solid fa-user text-muted"></i>
+                            </span>
+                            <input type="text" autocomplete="current-password" ngModel class="form-control-custom" name="username" id="username" placeholder="Username" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password" class="form-label visually-hidden">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-0 border-bottom">
+                                <i class="fa-solid fa-lock text-muted"></i>
+                            </span>
+                            <input type="password" autocomplete="current-password" ngModel class="form-control-custom" name="password" id="password" placeholder="Password" required>
+                        </div>
+                        
+                    </div>
+
+                    <div class="d-grid mb-3 mt-4">
+                        <button type="submit"  class="btn btn-gradient-custom" >Login</button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        Don't have an account? <a routerLink="/register" class="text-decoration-none fw-medium">Register here.</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+</body>

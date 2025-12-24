@@ -1,0 +1,146 @@
+
+<body>
+    <div class="app-container d-flex flex-column flex-md-row">
+        <div class="gradient-section col-12 col-md-4 order-md-1"> <div>
+            <h3 class="fw-bold mb-3">Join Our Community!</h3> <h6 class="lead">Register now to explore incredible travel packages.</h6> </div>
+        </div>
+        <div class="register-section col-12 col-md-8 order-md-0"> <div class="register-form-card"> <h4 class="text-center fw-bold mb-4">Register</h4>
+            <form #registerForm="ngForm" (ngSubmit)="validate_register(registerForm)">
+                <div class="mb-4">
+                  <label for="username" class="form-label visually-hidden">Username</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-0 border-bottom">
+                      <i class="fa-solid fa-user text-muted"></i>
+                    </span>
+                    <input
+                      ngModel
+                      type="text"
+                      class="form-control-custom"
+                      name="name"
+                      id="username"
+                      placeholder="Username"
+                      required
+                      minlength="3"
+                      maxlength="50"
+                      #usernameInput="ngModel"
+                      [class.is-invalid]="usernameInput.invalid && (usernameInput.touched || usernameInput.dirty)"
+                      [class.is-valid]="usernameInput.valid && (usernameInput.touched || usernameInput.dirty)"
+                    >
+                  </div>
+                  <div *ngIf="usernameInput.invalid && (usernameInput.touched || usernameInput.dirty)" class="invalid-feedback d-block">
+                    <div *ngIf="usernameInput.errors?.['required']">
+                      Username is required.
+                    </div>
+                    <div *ngIf="usernameInput.errors?.['minlength']">
+                      Username must be at least {{usernameInput.errors?.['minlength']?.requiredLength}} characters.
+                    </div>
+                    <div *ngIf="usernameInput.errors?.['maxlength']">
+                      Username cannot exceed {{usernameInput.errors?.['maxlength']?.requiredLength}} characters.
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="mb-4">
+                  <label for="email" class="form-label visually-hidden">Email</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-0 border-bottom">
+                      <i class="fa-solid fa-envelope text-muted"></i>
+                    </span>
+                    <input
+                      ngModel
+                      type="email"
+                      class="form-control-custom"
+                      name="email"
+                      id="email"
+                      placeholder="Email"
+                      required
+                      email
+                      #emailInput="ngModel"
+                      [class.is-invalid]="emailInput.invalid && (emailInput.touched || emailInput.dirty)"
+                      [class.is-valid]="emailInput.valid && (emailInput.touched || emailInput.dirty)"
+                    >
+                  </div>
+                  <div *ngIf="emailInput.invalid && (emailInput.touched || emailInput.dirty)" class="invalid-feedback d-block">
+                    <div *ngIf="emailInput.errors?.['required']">
+                      Email is required.
+                    </div>
+                    <div *ngIf="emailInput.errors?.['email']">
+                      Please enter a valid email address.
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="mb-4">
+                  <label for="password" class="form-label visually-hidden">Password</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-0 border-bottom">
+                      <i class="fa-solid fa-lock text-muted"></i>
+                    </span>
+                    <input
+                      ngModel
+                      type="password"
+                      class="form-control-custom"
+                      name="password"
+                      id="password"
+                      placeholder="Password"
+                      required
+                      minlength="3" #passwordInput="ngModel"
+                      [class.is-invalid]="passwordInput.invalid && (passwordInput.touched || passwordInput.dirty)"
+                      [class.is-valid]="passwordInput.valid && (passwordInput.touched || passwordInput.dirty)"
+                    >
+                    </div>
+                  <div *ngIf="passwordInput.invalid && (passwordInput.touched || passwordInput.dirty)" class="invalid-feedback d-block">
+                    <div *ngIf="passwordInput.errors?.['required']">
+                      Password is required.
+                    </div>
+                    <div *ngIf="passwordInput.errors?.['minlength']">
+                      Password must be at least {{passwordInput.errors?.['minlength']?.requiredLength}} characters.
+                    </div>
+                    </div>
+                </div>
+              
+                <div class="mb-4">
+                  <label for="role" class="form-label visually-hidden">Role</label>
+                  <div class="input-group ">
+                    <span class="input-group-text bg-white border-0 border-bottom">
+                      <i class="fa-solid fa-briefcase text-muted"></i>
+                    </span>
+                    <select
+                      ngModel
+                      class="form-select-custom"
+                      name="roles"
+                      id="role"
+                      required
+                      #roleInput="ngModel"
+                      [class.is-invalid]="roleInput.invalid && (roleInput.touched || roleInput.dirty)"
+                      [class.is-valid]="roleInput.valid && (roleInput.touched || roleInput.dirty)"
+                    >
+                      <option value="" selected disabled>Select your role</option>
+                      <option value="Admin">Admin</option>
+                      <option value="Travel_Agent">Travel Agent</option>
+                      <option value="Customer">Customer</option>
+                    </select>
+                  </div>
+                  <div *ngIf="roleInput.invalid && (roleInput.touched || roleInput.dirty)" class="invalid-feedback d-block">
+                    <div *ngIf="roleInput.errors?.['required']">
+                      Role is required.
+                    </div>
+                  </div>
+                </div>
+              
+                <div class="d-grid mb-3 mt-4">
+                  <button type="submit" class="btn btn-gradient-custom" [disabled]="registerForm.invalid">Register</button>
+                </div>
+              
+                <div class="text-center mt-3">
+                  Already have an account? <a routerLink="/login" class="text-decoration-none fw-medium">Login here.</a>
+                </div>
+              </form>
+            </div>
+        </div>
+        
+        
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+</body>

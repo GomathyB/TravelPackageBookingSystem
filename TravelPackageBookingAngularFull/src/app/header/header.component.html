@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar Fix</title>
+    <!-- Bootstrap 5 CSS + JS + FontAwesome -->
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+ 
+<style>
+    .dropdown-menu.profile-box {
+        width: 300px;
+        border-radius: 15px;
+        padding: 20px;
+        background-color: white;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        right: 0;
+        left: auto;
+    }
+ 
+    .avatar-circle {
+        width: 90px;
+        height: 90px;
+        background-color: #008080;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px auto;
+    }
+ 
+    .user-info {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #008080;
+        text-align: center;
+    }
+ 
+    .user-info i {
+        font-size: 0.9rem;
+        margin-left: 8px;
+        cursor: pointer;
+    }
+ 
+    .email-role {
+        color: #555;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+ 
+    .manage-btn {
+        background-color: #008080;
+        color: white;
+        border: none;
+        padding: 0.4rem 1.2rem;
+        border-radius: 8px;
+        margin-top: 15px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        transition: 0.3s;
+    }
+ 
+    .manage-btn:hover {
+        background-color: #006666;
+    }
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg py-5 pb-2 nav-border">
+    <div class="container-fluid">
+        <!-- Navbar toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <!-- Navbar links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <b><div class="nav-item text-teal fs-1 ">Pack<span class="text-dark">2</span>Go</div></b>
+            &nbsp; &nbsp; &nbsp;
+            
+            <ul class="navbar-nav me-auto">
+            @if(isLoggedIn)
+            {
+                    <li class="nav-item  fs-4"><a class="nav-link text-teal" routerLink="/home">Home</a></li>
+                
+                
+                <li class="nav-item fs-4"><a class="nav-link text-teal" href="/about">About</a></li>
+                @if(userRole==='Customer'){
+                <li class="nav-item fs-4"><a class="nav-link text-teal" routerLink="/travelpackage">Travel Packages</a></li>
+                }
+                @if(userRole==='Travel_Agent'){
+                <li class="nav-item fs-4"><a class="nav-link text-teal" routerLink="/addpackage">Edit Travel Package</a></li>
+                }
+                @if(userRole==='Travel_Agent'){
+                    <li class="nav-item fs-4"><a class="nav-link text-teal" routerLink="/managePackages">Manage Packages</a></li>
+                }
+                @if(userRole==='Travel_Agent'){
+                    <li class="nav-item fs-4"><a class="nav-link text-teal" routerLink="/agentDashboard">Dashboard</a></li>
+                }
+                @if(userRole==='Customer'){
+                    <li class="nav-item fs-4"><a class="nav-link text-teal" routerLink="/customerDashboard">Dashboard</a></li>
+                }
+                @if(userRole==='Admin'){
+                    <li class="nav-item fs-4"><a class="nav-link text-teal" routerLink="/adminDashboard">Dashboard</a></li>
+                }
+                @if(userRole==='Admin'){
+                    <li class="nav-item fs-4"><a class="nav-link text-teal" routerLink="/users">Users</a></li>
+                }
+            }
+            </ul>
+        
+
+            <!-- Right-aligned buttons with adjusted spacing -->
+            <ul class="navbar-nav d-flex gap-3">
+                @if(!isLoggedIn)
+                {
+                <li class="nav-item">
+                    <button class="btn btn-outline-teal btn-hover-fill" routerLink="/register" >Sign Up</button>
+                </li> 
+                <li class="nav-item">
+                    <button class="btn btn-outline-teal btn-hover-fill" routerLink="/login">Log In</button>
+                </li> 
+                }
+                @if(isLoggedIn)
+                {
+               
+                <li class="nav-item">
+                    <button class="btn btn-outline-teal btn-hover-fill" (click)="logout()">Log Out</button>
+                </li>
+                <div class="ms-auto dropdown">
+                    <button class="btn btn-outline-teal btn-hover-fill" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-user position-relative">
+              <!-- <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                2
+              </span> -->
+            </i>
+             
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end profile-box" aria-labelledby="dropdownUser">
+                        <div class="avatar-circle">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            Hi,{{username}} ! 
+                        </div>
+                        <!-- <div class="email-role mt-2">gomathybaskaran04gmail.com</div> -->
+                    <div class="email-role">Role: {{userRole}}</div>
+                    @if(userRole==='Customer'){
+                        <button  class="manage-btn mt-3" routerLink="/accountActivity">Manage Account</button>
+                    }
+                    </div>
+                </div>
+            }
+            </ul>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      color: #212529;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .card {
+      background-color: #ffffff;
+      border: none;
+      border-radius: 1rem;
+      box-shadow: 0 0 10px rgba(0, 128, 128, 0.15);
+    }
+    .card h5 {
+      color: #008080;
+    }
+    .card p {
+      color: #212529;
+    }
+    .dashboard-header {
+      padding: 2rem;
+      text-align: center;
+      color: #008080;
+    }
+    .table th {
+      background-color: #e0f7f7;
+      color: #008080;
+    }
+    .table td {
+      background-color: #fdfdfd;
+    }
+    .list-group-item {
+      background-color: #f0fdfd;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dashboard Header -->
+  <div class="dashboard-header">
+    <h1>TravelDesk Control Center</h1>
+    <p class="lead">Overview of system activities and analytics</p>
+  </div>
+
+  <div class="container">
+    <!-- Top Cards Row -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-3">
+        <div class="card p-3 text-center">
+          <h5><i class="bi bi-people-fill"></i> Total Users</h5>
+          <p class="display-6">{{customerCount}}</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3 text-center">
+          <h5><i class="bi bi-person-badge-fill"></i> Total Agents</h5>
+          <p class="display-6">{{agentUserCount}}</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3 text-center">
+          <h5><i class="bi bi-cash-stack"></i> Total Earnings</h5>
+          <p class="display-6">₹{{paymentCount}}</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3 text-center">
+          <h5><i class="bi bi-backpack3"></i> Packages</h5>
+          <p class="display-6">{{packageCount}}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="row g-4">
+      <!-- Recent Bookings Table -->
+      <div class="col-lg-6">
+        <div class="card p-4">
+          <h5 class="mb-3">Recent Bookings</h5>
+          <table class="table table-hover table-sm">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <!-- <th>User</th> -->
+                <th>Package Id</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for(booking of recentBookings; track booking.bookingId){
+              <tr>
+                <td>{{booking.bookingId}}</td>
+                <!-- <td>Riya Sharma</td> -->
+                <td>{{booking.packageId}}</td>
+                @if(booking.status=='Pending'){<td><span class="badge bg-warning text-dark">{{booking.status}}</span></td>}
+                @if(booking.status=='Cancelled'){<td><span class="badge bg-danger">{{booking.status}}</span></td>}
+                @if(booking.status=='Completed'){<td><span class="badge bg-success">{{booking.status}}</span></td>}
+                
+              </tr>
+            }
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Feedback Panel -->
+      <div class="col-lg-6 mb-3">
+        <div class="card p-4">
+          <h5 class="mb-3">Popular packages</h5>
+          @for(travel of packages; track travel.packageId){
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <strong>Package Name:</strong> {{travel.travelPackageName}}
+            </li>
+          </ul>
+        }
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
